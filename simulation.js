@@ -1,14 +1,6 @@
-// simulation.js
 import * as THREE from "https://unpkg.com/three@0.165.0/build/three.module.js";
 
-/**
- * Lantern simulation mounted into the hero media box.
- * Container should be the element with [data-hero-sim] (e.g. #hero-sim-container).
- */
 function initLanternSimulation(container) {
-  // ---------------------------------------------------------
-  // Helpers for sizing
-  // ---------------------------------------------------------
   function getSize() {
     const rect = container.getBoundingClientRect();
     const width = rect.width || container.clientWidth || 800;
@@ -18,9 +10,6 @@ function initLanternSimulation(container) {
 
   const initialSize = getSize();
 
-  // ---------------------------------------------------------
-  // Scene / renderer / camera
-  // ---------------------------------------------------------
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(
@@ -32,7 +21,6 @@ function initLanternSimulation(container) {
   camera.position.set(0, 5, 22);
   camera.lookAt(0, 5, 0);
 
-  // Adaptive DPR cap (helps mobile a lot)
   let targetDPR = Math.min(window.devicePixelRatio || 1, 2);
   if (initialSize.width < 700) targetDPR = Math.min(targetDPR, 1.25);
   if (initialSize.width < 500) targetDPR = Math.min(targetDPR, 1.1);
@@ -41,7 +29,6 @@ function initLanternSimulation(container) {
   renderer.setPixelRatio(targetDPR);
   renderer.setSize(initialSize.width, initialSize.height);
 
-  // Shadows are expensive with lots of moving meshes; keep them but cheaper.
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
@@ -51,11 +38,6 @@ function initLanternSimulation(container) {
 
   container.appendChild(renderer.domElement);
 
-  // Theme-aware environment + lighting are set up below the lights.
-
-  // ---------------------------------------------------------
-  // UI: pause / play
-  // ---------------------------------------------------------
   const pauseBtn =
     container.closest(".hero-media")?.querySelector("[data-sim-pause]") || null;
   let paused = false;
@@ -67,9 +49,6 @@ function initLanternSimulation(container) {
     });
   }
 
-  // ---------------------------------------------------------
-  // Lights + theme-aware environment
-  // ---------------------------------------------------------
   const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
   scene.add(ambientLight);
 
@@ -81,14 +60,31 @@ function initLanternSimulation(container) {
   dirLight.shadow.camera.far = 50;
   scene.add(dirLight);
 
-  // PMREM-based environment that swaps when the page theme changes.
   const pmrem = new THREE.PMREMGenerator(renderer);
   let currentEnvRT = null;
 
-  // Declared up-front so applyTheme() can update per-balloon emissive
-  // uniforms whenever the theme flips.
   const lanterns = [];
   let lanternEmissiveStrength = 0;
+
+  const toonGradientData = new Uint8Array(12);
+  const toonGradientMap = new THREE.DataTexture(
+    toonGradientData,
+    3,
+    1,
+    THREE.RGBAFormat
+  );
+  toonGradientMap.minFilter = THREE.NearestFilter;
+  toonGradientMap.magFilter = THREE.NearestFilter;
+  toonGradientMap.generateMipmaps = false;
+
+  function setToonGradient(low, mid, high) {
+    toonGradientData.set([
+      low, low, low, 255,
+      mid, mid, mid, 255,
+      high, high, high, 255,
+    ]);
+    toonGradientMap.needsUpdate = true;
+  }
 
   function makeSkyTexture(theme) {
     const c = document.createElement("canvas");
@@ -130,12 +126,14 @@ function initLanternSimulation(container) {
       dirLight.color.setHex(0xc8d4ff);
       renderer.toneMappingExposure = 0.85;
       lanternEmissiveStrength = 1.4;
+      setToonGradient(96, 180, 255);
     } else {
-      ambientLight.intensity = 0.9;
-      dirLight.intensity = 1.25;
+      ambientLight.intensity = 1.35;
+      dirLight.intensity = 1.4;
       dirLight.color.setHex(0xfff0e0);
-      renderer.toneMappingExposure = 1.0;
+      renderer.toneMappingExposure = 1.15;
       lanternEmissiveStrength = 0.0;
+      setToonGradient(205, 232, 255);
     }
 
     for (let i = 0; i < lanterns.length; i++) {
@@ -159,10 +157,6 @@ function initLanternSimulation(container) {
     attributeFilter: ["data-theme"],
   });
 
-  // ---------------------------------------------------------
-  // Geometry: hot air balloon envelope (lathe) + gondola box
-  // (Geometry/material logic adapted from /balloon-simulator)
-  // ---------------------------------------------------------
   const balloonScale = 0.95;
   const radialSegments = 18;
 
@@ -187,7 +181,6 @@ function initLanternSimulation(container) {
   const envelopeDepth = (lanternGeo.boundingBox.max.z - lanternGeo.boundingBox.min.z) || 1;
   const envelopeHeight = lanternHeightRange;
 
-  // Per-vertex height + angle factors drive the shader's procedural pattern.
   const vertexCount = lanternGeo.attributes.position.count;
   const heightFactors = new Float32Array(vertexCount);
   const angleFactors = new Float32Array(vertexCount);
@@ -210,7 +203,6 @@ function initLanternSimulation(container) {
     new THREE.BufferAttribute(angleFactors, 1)
   );
 
-  // Gondola dims are derived from the envelope bounding box.
   const GONDOLA_WIDTH_RATIO = 0.20;
   const GONDOLA_DEPTH_RATIO = 0.20;
   const GONDOLA_HEIGHT_RATIO = 0.12;
@@ -218,37 +210,13 @@ function initLanternSimulation(container) {
   const basketDepth = envelopeDepth * GONDOLA_DEPTH_RATIO;
   const basketHeight = envelopeHeight * GONDOLA_HEIGHT_RATIO;
 
-  // ---------------------------------------------------------
-  // Toon gradient map — a 3-tone stepped grayscale ramp sampled with
-  // NearestFilter so MeshToonMaterial produces hard comic-book bands
-  // instead of a smooth gradient.
-  // ---------------------------------------------------------
-  const toonGradientMap = (() => {
-    const data = new Uint8Array([
-      96, 96, 96, 255,
-      180, 180, 180, 255,
-      255, 255, 255, 255,
-    ]);
-    const tex = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
-    tex.minFilter = THREE.NearestFilter;
-    tex.magFilter = THREE.NearestFilter;
-    tex.generateMipmaps = false;
-    tex.needsUpdate = true;
-    return tex;
-  })();
-
   const basketGeo = new THREE.BoxGeometry(basketWidth, basketHeight, basketDepth);
   const basketMat = new THREE.MeshToonMaterial({
-    color: 0x8b6b46, // wicker brown
+    color: 0x8b6b46,
     gradientMap: toonGradientMap,
   });
   const gondolaLocalYOffset = lanternMinY - basketHeight * 0.75;
 
-  // ---------------------------------------------------------
-  // Outline shader — duplicate mesh inflated along its vertex normals,
-  // colored solid black, rendered with side=BackSide so only the inner
-  // walls of the inflated shell remain, forming a clean cartoon outline.
-  // ---------------------------------------------------------
   const OUTLINE_VERTEX_SHADER = `
     uniform float uThickness;
     void main() {
@@ -276,11 +244,6 @@ function initLanternSimulation(container) {
     Math.min(basketWidth, basketDepth, basketHeight) * 0.08
   );
 
-  // ---------------------------------------------------------
-  // Balloon material: MeshToonMaterial + custom shader pattern.
-  // Each balloon gets its own material clone with unique uniforms
-  // (tint / pattern type / seed / buoyancy). Adapted from balloon-simulator.
-  // ---------------------------------------------------------
   const REAL_BALLOON_PALETTE = [
     0xd72638, 0xff6f00, 0xf9c80e, 0x2e7d32, 0x1565c0, 0x283593, 0x6a1b9a,
     0x00838f, 0x6d4c41, 0x263238, 0xffffff, 0xe0e0e0, 0x111111,
@@ -441,20 +404,16 @@ totalEmissiveRadiance += _glowColor * _glow;
     return mat;
   }
 
-  // ---------------------------------------------------------
-  // Physics & bounds
-  // ---------------------------------------------------------
-  const gravity = -0.2; // gentle downward pull
-  const liftStrength = 1.2; // gentle upward lift when buoyant
-  const buoyancyRiseRate = 200.5; // hover-driven buoyancy
-  const buoyancyDecayRate = 0.4; // baseline decay when not hovered
-  const randomLightRate = 0.08; // chance per second each unlit lantern will light
+  const gravity = -0.2;
+  const liftStrength = 1.2;
+  const buoyancyRiseRate = 200.5;
+  const buoyancyDecayRate = 0.4;
+  const randomLightRate = 0.08;
 
   const HORIZONTAL_DRAG = 0.949;
   const VERTICAL_DRAG = 0.995;
   const MAX_VERTICAL_SPEED = 4.0;
 
-  // Visible region estimates (updated on resize)
   let yVisibleMin = -2;
   let yVisibleMax = 14;
   let ySpawnTop = yVisibleMax + 4;
@@ -492,12 +451,7 @@ totalEmissiveRadiance += _glowColor * _glow;
   const lanternCollisionRadius =
     Math.max(envelopeWidth, envelopeHeight) * 0.35;
 
-  // ---------------------------------------------------------
-  // Lantern spawn / reset
-  // ---------------------------------------------------------
   function resetLantern(lantern, isInitial = false) {
-    // For initial spawn: anywhere from slightly below to above the hero
-    // For respawn: only from above the view, like a stream of floating lanterns
     const spawnYMin = isInitial ? yOffBottom : yVisibleMax + 2;
     const spawnYMax = ySpawnTop;
 
@@ -520,18 +474,15 @@ totalEmissiveRadiance += _glowColor * _glow;
   function spawnLantern(isInitial = false) {
     const mat = createLanternMaterial();
 
-    // Single shared geometry — per-instance variation lives in shader uniforms.
     const lantern = new THREE.Mesh(lanternGeo, mat);
     lantern.castShadow = true;
     lantern.receiveShadow = false;
 
-    // Black cartoon outline: inflated shell of the envelope, BackSide-rendered.
     const lanternOutline = new THREE.Mesh(lanternGeo, lanternOutlineMaterial);
     lanternOutline.castShadow = false;
     lanternOutline.receiveShadow = false;
     lantern.add(lanternOutline);
 
-    // Gondola sits below the envelope.
     const basket = new THREE.Mesh(basketGeo, basketMat);
     basket.castShadow = true;
     basket.receiveShadow = false;
@@ -566,7 +517,6 @@ totalEmissiveRadiance += _glowColor * _glow;
 
     lantern.userData.material = mat;
 
-    // Per-balloon shader uniforms: tint slot, pattern branch, seed.
     const u = mat.userData.uniforms;
     const hex =
       REAL_BALLOON_PALETTE[
@@ -584,7 +534,6 @@ totalEmissiveRadiance += _glowColor * _glow;
     lanterns.push(lantern);
   }
 
-  // Adaptive lantern count based on container area (keeps mobile smooth)
   const baseArea = 800 * 400;
   const area = initialSize.width * initialSize.height;
   const density = 210 / baseArea;
@@ -594,13 +543,9 @@ totalEmissiveRadiance += _glowColor * _glow;
   );
 
   for (let i = 0; i < initialLanterns; i++) {
-    // true => initial spawn with random vertical placement
     spawnLantern(true);
   }
 
-  // ---------------------------------------------------------
-  // Pointer hover detection (throttled)
-  // ---------------------------------------------------------
   const pointer = new THREE.Vector2();
   const hoverRadius = 0.3;
   const hoverRadiusSq = hoverRadius * hoverRadius;
@@ -646,14 +591,10 @@ totalEmissiveRadiance += _glowColor * _glow;
   renderer.domElement.addEventListener("pointermove", onPointerMove);
   renderer.domElement.addEventListener("pointerleave", onPointerLeave);
 
-  // ---------------------------------------------------------
-  // Resize handling (based on hero container, not whole window)
-  // ---------------------------------------------------------
   window.addEventListener("resize", () => {
     const { width, height } = getSize();
     if (!width || !height) return;
 
-    // Update DPR on resize too (optional, but nice)
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (width < 700) dpr = Math.min(dpr, 1.25);
     if (width < 500) dpr = Math.min(dpr, 1.1);
@@ -665,22 +606,17 @@ totalEmissiveRadiance += _glowColor * _glow;
     updateVisibleBounds();
   });
 
-  // ---------------------------------------------------------
-  // Spatial-hash collisions (much cheaper than O(n^2))
-  // ---------------------------------------------------------
   const CELL_SIZE = lanternCollisionRadius * 2.5;
   const grid = new Map();
   const offsets = [-1, 0, 1];
 
   function cellKey(cx, cy, cz) {
-    // cheap-ish integer hash
     return (cx << 20) ^ (cy << 10) ^ cz;
   }
 
   function handleLanternCollisions(dt) {
     grid.clear();
 
-    // Build grid
     for (let i = 0; i < lanterns.length; i++) {
       const p = lanterns[i].position;
       const cx = Math.floor(p.x / CELL_SIZE);
@@ -779,19 +715,14 @@ totalEmissiveRadiance += _glowColor * _glow;
     }
   }
 
-  // ---------------------------------------------------------
-  // Main animation loop
-  // ---------------------------------------------------------
   let lastTime = performance.now();
-
-  // Optional: run collisions every other frame to reduce cost further
   let collisionToggle = 0;
 
   function animate(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.05) || 0.016;
     lastTime = now;
 
-    const time = now * 0.001; // seconds, for wobble
+    const time = now * 0.001;
 
     if (!paused) {
       for (let li = 0; li < lanterns.length; li++) {
@@ -821,7 +752,6 @@ totalEmissiveRadiance += _glowColor * _glow;
         const ay = gravity + liftStrength * b;
         v.y += ay * dt;
 
-        // Side-to-side wobble forces
         const wobble = lantern.userData.wobble;
         if (wobble) {
           const wobbleX =
@@ -833,7 +763,6 @@ totalEmissiveRadiance += _glowColor * _glow;
           v.z += wobbleZ * dt;
         }
 
-        // drag
         v.x *= HORIZONTAL_DRAG;
         v.y *= VERTICAL_DRAG;
         v.z *= HORIZONTAL_DRAG;
@@ -850,18 +779,15 @@ totalEmissiveRadiance += _glowColor * _glow;
           lantern.rotation.y += angVel.y * dt;
         }
 
-        // recycle only if far above/below or too far left/right
         if (
           lantern.position.y < yOffBottom ||
           lantern.position.y > ySpawnTop ||
           lantern.position.x < -xOff ||
           lantern.position.x > xOff
         ) {
-          // respawn from the top band (isInitial = false)
           resetLantern(lantern, false);
         }
 
-        // bounce off depth walls
         if (lantern.position.z < zVisibleMin) {
           lantern.position.z = zVisibleMin;
           v.z = Math.abs(v.z) * 0.6;
@@ -870,12 +796,10 @@ totalEmissiveRadiance += _glowColor * _glow;
           v.z = -Math.abs(v.z) * 0.6;
         }
 
-        // Drive shader brightness/flame gradient via per-balloon uBuoyancy.
         const u = mat.userData && mat.userData.uniforms;
         if (u) u.uBuoyancy.value = b;
       }
 
-      // collisions (every other frame for extra perf headroom)
       collisionToggle ^= 1;
       if (collisionToggle === 0) {
         handleLanternCollisions(dt);
@@ -889,9 +813,6 @@ totalEmissiveRadiance += _glowColor * _glow;
   requestAnimationFrame(animate);
 }
 
-// ---------------------------------------------------------
-// Simulation registry & bootstrapping
-// ---------------------------------------------------------
 const SIMULATIONS = {
   lanterns: initLanternSimulation,
 };
