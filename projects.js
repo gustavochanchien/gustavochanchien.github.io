@@ -1,322 +1,537 @@
-// Global data used by app.js to render sections and carousel
+// Project catalog powering index.html (and legacy index_old.html via body + carouselSlides).
 window.projectsData = {
-    carouselSlides: [
+  carouselSlides: [
     {
-      imageUrl: "/images/telemetry.jpeg",
-      alt: "Telemetry dashboard",
-      href: "#",
+      imageUrl: "images/telemetry.webp",
+      alt: "ESP32 hot air balloon live telemetry dashboard",
+      href: "https://github.com/gustavochanchien/ESP32_Basic_Telemetry",
       openInNewTab: true,
       loading: "eager"
     },
     {
-      imageUrl: "/images/balloon.png",
-      alt: "Photo of me",
-      href: "#",
+      imageUrl: "images/preview-screenshots/crossdeck-cover.webp",
+      alt: "CrossDeck pocket E-Ink OS running on Xteink hardware",
+      href: "https://github.com/gustavochanchien/CrossDeck",
       openInNewTab: true,
       loading: "lazy"
     },
     {
-      imageUrl: "/images/epi.png",
-      alt: "Outbreak Simulator",
+      imageUrl: "images/epi.webp",
+      alt: "Outbreak Simulator SEIRD epidemiology interface",
       href: "/outbreak-simulator",
       openInNewTab: true,
       loading: "lazy"
     },
     {
-      imageUrl: "/images/telemetry2.jpeg",
-      alt: "telemetry setup",
-      href: "#",
+      imageUrl: "images/preview-screenshots/legis3.webp",
+      alt: "New Mexico campaign finance Sankey visualization",
+      href: "https://nmfinancelookup.web.app/",
       openInNewTab: true,
       loading: "lazy"
     },
     {
-      imageUrl: "images/preview-screenshots/crime-dash.png",
-      alt: "Crime Dasb",
+      imageUrl: "images/preview-screenshots/crime-dash.webp",
+      alt: "Albuquerque 911 incident geospatial dashboard",
       href: "/abq-crime-dashboard",
       openInNewTab: true,
       loading: "lazy"
-    },
+    }
   ],
 
   sections: [
     {
-      id: "projects",
-      tabLabel: "Projects",
-      title: "Projects and Apps",
-      description: `A list of some projects and applications that I'm working on`,
+      id: "apps",
+      tabLabel: "Apps & Systems",
+      title: "Apps & Systems",
+      description: "Full-stack platforms, offline-first clinical tools, civic data systems, and embedded firmware.",
       items: [
         {
+          featured: true,
+          label: "CrossDeck",
+          category: "Embedded OS · Open Source",
+          title: "CrossDeck — Pocket E-Ink OS for Xteink & ESP32",
+          tags: ["C++", "ESP32-C3/S3", "WebAssembly (wasm3)", "ESP-NOW", "PlatformIO", "PWA"],
+          summary: "Open-source pocket E-Ink OS engineered to run inside 400 KB SRAM. Pairs an EPUB reading engine with a sandboxed WebAssembly app runtime, native SM-2 Anki flashcards, an offline 14-day weather dashboard, zero-router ESP-NOW multiplayer games, an 80–95 ms turbo UI waveform LUT, and a browser USB-C Web Studio.",
+          body: "[C++, ESP32-C3/S3, WebAssembly, ESP-NOW, PlatformIO, PWA] Open-source pocket E-Ink OS engineered to run inside 400 KB SRAM with EPUB reading, sandboxed wasm3 apps, native Anki flashcards, ESP-NOW multiplayer, and a browser USB-C Web Studio. https://github.com/gustavochanchien/CrossDeck",
+          images: [
+            {
+              url: "images/preview-screenshots/crossdeck-cover.webp",
+              alt: "CrossDeck E-Ink OS running on pocket hardware"
+            }
+          ],
+          links: [
+            { label: "GitHub", url: "https://github.com/gustavochanchien/CrossDeck" },
+            { label: "Web Studio", url: "https://gustavochanchien.github.io/CrossDeck/" }
+          ]
+        },
+        {
+          featured: true,
+          label: "Legislator & Finance Portal",
+          category: "Civic Data · ETL",
+          title: "NM Legislator Lookup & Campaign Finance Portal",
+          tags: ["Python", "Node.js", "D3 Sankey", "MapLibre GL", "Firebase", "OpenFEC / NM CFIS"],
+          summary: "Civic transparency suite combining address-to-district legislator and bill tracking (LegiScan, Open States, Census TIGERweb, Ballotpedia) with a Python ETL pipeline aggregating 1.3+ GB across NM CFIS, OpenFEC, and Senate LDA filings into interactive Sankey and network money-flow views.",
+          body: "[Python, Node.js, D3 Sankey, MapLibre GL, Firebase] Address-to-district NM legislator and bill tracker paired with a 1.3+ GB campaign finance and lobbying ETL pipeline and interactive Sankey flow explorer. https://legislatorlookup.web.app/",
+          images: [
+            {
+              url: "images/preview-screenshots/legis3.webp",
+              alt: "NM Campaign Finance Sankey flow explorer"
+            },
+            {
+              url: "images/preview-screenshots/legis1.webp",
+              alt: "Legislator Lookup district and bill activity view"
+            }
+          ],
+          links: [
+            { label: "Legislator Lookup", url: "https://legislatorlookup.web.app/" },
+            { label: "Finance Portal", url: "https://nmfinancelookup.web.app/" }
+          ]
+        },
+        {
+          featured: true,
           label: "Pregunton",
-          title: "Pregunton Surveys and Case Management Web App",
-          body: `[TypeScript, Vue3, Firebase] The Pregunton Surveys Web App is a full-stack applicaton developed in Vue3 and Firebase that allows users to create custom surveys, distribute them easily with unique codes and view the results on custom report dashboards that update live as results come in. I built this application because I saw a need for it while working with Community Health Workers and their organizations. See the demo here https://pregunton.space`,
+          category: "Full-Stack · Public Health",
+          title: "Pregunton Survey & Field Case-Management Platform",
+          tags: ["Vue 3", "TypeScript", "Firebase", "Firestore", "Chart.js", "Vitest"],
+          summary: "Bilingual community engagement survey and longitudinal field case-management platform built for Community Health Workers. Supports custom multi-language templates, role-based access control, code-based distribution, conditional logic, and live reporting dashboards.",
+          body: "[Vue 3, TypeScript, Firebase, Firestore, Chart.js, Vitest] Bilingual community engagement survey and field case-management platform with custom templates, role-based access control, and live analytics dashboards. https://pregunton.space",
           images: [
             {
-              url: "images/preview-screenshots/pregunton1.png",
-              alt: "Pregunton Surveys dashboard"
+              url: "images/preview-screenshots/pregunton1.webp",
+              alt: "Pregunton survey campaigns dashboard"
             },
             {
-              url: "images/preview-screenshots/pregunton2.png",
-              alt: "Survey creation screen"
+              url: "images/preview-screenshots/pregunton2.webp",
+              alt: "Pregunton survey template builder"
             },
             {
-              url: "images/preview-screenshots/pregunton3.png",
-              alt: "Survey results analytics"
+              url: "images/preview-screenshots/pregunton3.webp",
+              alt: "Pregunton live results analytics"
             }
+          ],
+          links: [
+            { label: "Live App", url: "https://pregunton.space" }
           ]
         },
         {
-          label: "Legislator Lookup",
-          title: "Some helpful tools for getting to know your legislators",
-          body: `[JavaScript, Cloud Functions, MapLibre GL JS, Chart.js] A web app that helps you get to know your state legislators. Enter an address to find your district representatives, view their sponsored bills, analyze bill activity patterns with interactive timelines and charts, and access biographical data like education, salary, and tenure. It pulls from LegiScan, Open States, Ballotpedia, and the Census Geocoder and renders district boundaries on an interactive map. https://legislatorlookup.web.app/`,
+          label: "HospitalRun v3",
+          category: "Open Source · Clinical",
+          title: "HospitalRun v3 — Offline-First Hospital EMR",
+          tags: ["React 19", "TypeScript", "Dexie IndexedDB", "Supabase RLS", "TanStack Router", "Electron"],
+          summary: "Modern offline-first hospital information system rebuilt as a PWA and Electron desktop app. Runs locally from IndexedDB with optional background sync to Supabase RLS or LAN hub-local mode, spanning patients, vitals, ICD-10/SNOMED diagnoses, pharmacy dispensary, clinical decision support rules, and 12 locales (including RTL).",
+          body: "[React 19, TypeScript, Dexie IndexedDB, Supabase RLS, TanStack Router, Electron] Offline-first hospital EMR PWA and desktop app with IndexedDB local storage, Supabase sync, clinical decision support, and 12 locales. https://github.com/gustavochanchien/hospitalrun",
+          images: [],
+          links: [
+            { label: "GitHub", url: "https://github.com/gustavochanchien/hospitalrun" },
+            { label: "Interactive Demo", url: "https://taptiger.dev/demos/hospitalrun/" }
+          ]
+        },
+        {
+          label: "Engage for Equity",
+          category: "Production · Survey Platform",
+          title: "E² Community Engagement Survey Platform",
+          tags: ["Vue 3", "Vite", "Firebase", "Google & Microsoft OAuth", "Chart.js", "Vitest"],
+          summary: "Production deployment built on Pregunton for the Engage for Equity research partnership. Features unlimited multi-language template editing, cross-organization read-only survey sharing, Google and Microsoft Azure AD OAuth, custom report builders, and 188 passing automated tests.",
+          body: "[Vue 3, Vite, Firebase, Google & Microsoft OAuth, Chart.js] Production multi-language community engagement survey and reporting platform deployed for Engage for Equity. https://engageforequitysurvey.web.app",
           images: [
             {
-              url: "images/preview-screenshots/legis1.png",
-              alt: "A Legislators page"
+              url: "images/preview-screenshots/engage-editor.webp",
+              alt: "E² bilingual English and Spanish survey template editor"
             },
             {
-              url: "images/preview-screenshots/legis2.png",
-              alt: "Lobbying page"
+              url: "images/preview-screenshots/engage-campaigns.webp",
+              alt: "E² survey campaign creation workflow"
             }
+          ],
+          links: [
+            { label: "Live App", url: "https://engageforequitysurvey.web.app" },
+            { label: "Interactive Demo", url: "https://taptiger.dev/demos/pregunton/" }
           ]
         },
         {
-          label: "AI WhatsApp Family Planner",
-          title: "A Budget WhatsApp AI Agent to manage a Family Calendar",
-          body: `[PicoClaw, WhatsApp Web API, Python, Gemini API, Google Cloud] A technical guide to building an autonomous, budget-friendly WhatsApp AI agent that uses Gemini AI and PicoClaw to automatically parse family group chat messages and sync events directly to a shared Google Calendar. Built to run on Google Cloud's free tier for under $1/month. Read the full walkthrough here: https://medium.com/p/40d5b5e83e99`,
+          label: "MiniEMR (DrNotes)",
+          category: "Clinical · Demo",
+          title: "MiniEMR — Hospitalist Clinical Charting App",
+          tags: ["React 19", "TypeScript", "Firebase", "Tailwind CSS 4", "FHIR R4"],
+          summary: "HIPAA-oriented patient tracking and clinical charting interface designed for hospitalist physicians. Includes multi-facility rounding lists, structured clinical notes, vitals, medications, labs, offline-first Firestore persistence, SMS MFA, and FHIR R4 export.",
+          body: "[React 19, TypeScript, Firebase, Tailwind CSS 4, FHIR R4] Lightweight offline-first clinical charting app for hospitalist physicians with notes, vitals, tasks, SMS MFA, and FHIR R4 export. https://taptiger.dev/demos/mini-emr/",
+          images: [],
+          links: [
+            { label: "Interactive Demo", url: "https://taptiger.dev/demos/mini-emr/" }
+          ]
+        },
+        {
+          label: "WhatsApp Family Agent",
+          category: "AI Agent · Automation",
+          title: "PicoClaw WhatsApp Agent Family Calendar Planner",
+          tags: ["Python", "Gemini API", "PicoClaw", "WhatsApp Web API", "Google Cloud"],
+          summary: "Architecture and build walkthrough for an autonomous WhatsApp agent that parses unstructured family group chat messages with Gemini AI and syncs events to a shared Google Calendar—engineered to run on Google Cloud's free tier for under $1/month.",
+          body: "[Python, Gemini API, PicoClaw, WhatsApp Web API, Google Cloud] Autonomous WhatsApp bot using Gemini AI and PicoClaw to parse family group chats and sync events to Google Calendar under $1/month. https://medium.com/p/40d5b5e83e99",
           images: [
             {
-              url: "images/mediumarticleimage.png",
-              alt: "AI WhatsApp Family Bot Interface"
+              url: "images/mediumarticleimage.webp",
+              alt: "Architecture illustration for the WhatsApp Family Calendar AI agent"
             }
-          ]
-        },
-        {
-          label: "Footer Window Organizer",
-          title: "Organizing Chrome Window Extension",
-          body: `[JavaScript, Chrome Extensions API, CSS] Subtly change the color of each chrome window for organization! Concept based on Peacock for VS Code. https://chromewebstore.google.com/detail/chrome-peacock/gejflhnnmkkpegbemjefeghkolmjjjlp`,
-          images: [
-            {
-              url: "images/preview-screenshots/chromepeacock.png",
-              alt: "Slice view"
-            },
-          ]
-        },
-        {
-          label: "ThemeAny",
-          title: "ThemeAny Chrome Extension",
-          body: `[JavaScript, Chrome Extensions API, CSS] The ThemeAny chrome extension allows you to set any website to dark mode, I made this because there aren't any similar apps and when I look at recipes I like them to be in dark mode for easy reading. Download it here: https://chromewebstore.google.com/detail/themeany/kjihonkoamigalhkfmndehdkfnldjpfi`,
-          images: [
-            {
-              url: "images/preview-screenshots/themeany0.png",
-              alt: "Slice view"
-            },
-            {
-              url: "images/preview-screenshots/themeany1.png",
-              alt: "Original"
-            },
-            {
-              url: "images/preview-screenshots/themeany2.png",
-              alt: "Themed"
-            }
-          ]
-        },
-        {
-          label: "ABQ Crime Dashboard",
-          title: "A Dashboard of 911 Calls using CABQs open data API",
-          body: `[JavaScript, Leaflet, Chart.js, ArcGIS REST API] A client-side dashboard that visualizes Albuquerque 911 incident data with interactive maps (dots, heatmaps, ZIP-code choropleths), time sliders, and rich filtering to explore spatial and temporal patterns. It combines performant geospatial rendering with synchronized charts and KPIs to let users look into call types, trends, and regions in a single-page web app. https://gustavochanchien.github.io/abq-crime-dashboard/`,
-          images: [
-            {
-              url: "images/preview-screenshots/crime-dash.png",
-              alt: "Crime Report dashboard"
-            },
-            {
-              url: "images/preview-screenshots/crime-dash2.png",
-              alt: "heatmap view"
-            }
-          ]
-        },
-        {
-          label: "English Chinese Reference",
-          title: "iOs App",
-          body: `[Swift] Coming Soon`,
-          images: [
-          ]
-        },
-        {
-          label: "Hot Air Balloon Interactive Display",
-          title: "Interactive Mass Assension Balloon Simulator",
-          body: `[JavaScript, Three.js, MediaPipe] An interactive WebGL balloon swarm that responds to mouse hover and optional camera-based hand, wrist, or full-body tracking. Built with instanced rendering for performance, custom shaders for balloon patterns and lighting, and simple buoyancy-driven physics. https://gustavochanchien.github.io/balloon-simulator/`,
-          images: [
-            {
-              url: "images/preview-screenshots/interactive_balloons.png",
-              alt: "Interactive balloon swarm simulation"
-            }
-          ]
-        },
-        {
-          label: "Albuquerque Box Hot Air Balloon Game",
-          title: "Hot Air Balloon Flight Simulator in the Albuquerque Box",
-          body: `[JavaScript, MapLibre GL JS, HTML5 Canvas] Wanted to make a game that has the experience of flying a hot air balloon through the different layers of the box. https://gustavochanchien.github.io/albuquerque-box-game/`,
-          images: [
-            {
-              url: "images/preview-screenshots/boxsim.png",
-              alt: "Box Simulator"
-            },
-          ]
-        },
-        {
-          label: "R/C Hot Air Balloon Telemetry",
-          title: "Educational Displays for R/C Hot Air Balloon Demonstrations",
-          body: `[Arduino C++, JavaScript] Developing live and interactive telemetry interfaces for R/C hot air balloons to help team about phyics and hot air balloon demonstrations https://github.com/gustavochanchien/ESP32_Basic_Telemetry`,
-          images: [
-            {
-              url: "images/telemetry.jpeg",
-              alt: "ESP32 Telemetry Demo"
-            },
-            {
-              url: "images/telemetry2.jpeg",
-              alt: "ESP32 Telemetry Device"
-            },
+          ],
+          links: [
+            { label: "Technical Walkthrough", url: "https://medium.com/p/40d5b5e83e99" }
           ]
         }
       ]
     },
+
     {
-      id: "websites",
-      tabLabel: "Websites",
-      title: "Cool Websites and WebApps",
-      description: `Some websites and webapps that I've built to help me learn and understand things and just generally things that I found to be fun to make or that I was interested in and wanted to learn more.`,
+      id: "civic-gis",
+      tabLabel: "Civic Data & GIS",
+      title: "Civic Data & GIS",
+      description: "Geospatial dashboards, computer-vision map extraction, and municipal open-data tools.",
       items: [
         {
+          label: "ABQ Crime Dashboard",
+          category: "GIS · Open Data",
+          title: "Albuquerque 911 Incident Geospatial Dashboard",
+          tags: ["JavaScript", "Leaflet", "Chart.js", "ArcGIS REST API"],
+          summary: "Client-side dashboard visualizing City of Albuquerque 911 incident data across three synchronized spatial modes—dot map, density heatmap, and ZIP-code choropleth—with time-range scrubbing, call-type filters, and live KPI charts.",
+          body: "[JavaScript, Leaflet, Chart.js, ArcGIS REST API] Client-side Albuquerque 911 incident dashboard with dot map, heatmap, and ZIP-code choropleth views sourced from CABQ Open Data. https://gustavochanchien.github.io/abq-crime-dashboard/",
+          images: [
+            {
+              url: "images/preview-screenshots/crime-dash.webp",
+              alt: "Albuquerque 911 dashboard map and KPI charts"
+            },
+            {
+              url: "images/preview-screenshots/crime-dash2.webp",
+              alt: "Albuquerque 911 density heatmap mode"
+            }
+          ],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/abq-crime-dashboard/" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/abq-crime-dashboard" }
+          ]
+        },
+        {
+          label: "Pathfinding Traffic Lab",
+          category: "Algorithms · OSM",
+          title: "Real-Road Pathfinding & Traffic Congestion Lab",
+          tags: ["JavaScript", "MapLibre GL", "OpenStreetMap", "Overpass API"],
+          summary: "Interactive traffic and routing simulation built on real Albuquerque OpenStreetMap road networks and speed limits. Compares A*, Dijkstra, Greedy Best-First, BFS, and DFS side by side under live congestion dynamics.",
+          body: "[JavaScript, MapLibre GL, OpenStreetMap, Overpass API] Live traffic and pathfinding lab comparing A*, Dijkstra, Greedy, BFS, and DFS on real Albuquerque OSM road networks. https://gustavochanchien.github.io/pathfinding-experiment/",
+          images: [
+            {
+              url: "images/preview-screenshots/pathfinding2.webp",
+              alt: "Multi-agent traffic congestion simulation on Albuquerque streets"
+            },
+            {
+              url: "images/preview-screenshots/pathfinding1.webp",
+              alt: "Pathfinding search frontier comparison on OpenStreetMap roads"
+            }
+          ],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/pathfinding-experiment/" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/pathfinding-experiment" }
+          ]
+        },
+        {
+          label: "Crash Map GIS Extractor",
+          category: "Computer Vision · GIS",
+          title: "NM Alcohol Crash Map Coordinate Extractor",
+          tags: ["Python", "OpenCV", "GeoPandas", "Shapely", "Jupyter"],
+          summary: "Computer-vision notebook that extracts spatial crash points from static NMDOT map images using color masking and OpenCV feature detection, applies ground-control-point georeferencing, and exports analysis-ready GeoJSON—bypassing a ~$2,000 raw-data fee.",
+          body: "[Python, OpenCV, GeoPandas, Shapely, Jupyter] Extracts crash locations from static NMDOT map images via OpenCV color masking and ground-control-point georeferencing, exporting GeoJSON. https://github.com/gustavochanchien/nm-2023-alcohol-crash-data",
+          images: [
+            {
+              url: "https://github.com/gustavochanchien/nm-2023-alcohol-crash-data/blob/main/images/finaloutput.png?raw=true",
+              alt: "Georeferenced alcohol crash points extracted from static government maps"
+            }
+          ],
+          links: [
+            { label: "GitHub", url: "https://github.com/gustavochanchien/nm-2023-alcohol-crash-data" }
+          ]
+        }
+      ]
+    },
+
+    {
+      id: "sims-hardware",
+      tabLabel: "Simulations & Hardware",
+      title: "Simulations & Hardware",
+      description: "Client-side scientific simulations, WebGL shaders, audio-reactive visuals, and ESP32 telemetry.",
+      items: [
+        {
+          featured: true,
           label: "Outbreak Simulator",
-          title: "Outbreak and Infection Simulator",
-          body: `[JavaScript, HTML5 Canvas] A fun infection simulator with a live preview that simultaneously develops matching datasets for use with homework projects. It also makes SIR graphs and has a variety of tunable parameters all for demonstration purposes. https://gustavochanchien.github.io/outbreak-simulator/`,
+          category: "Epidemiology · Simulation",
+          title: "SEIRD Outbreak & Epidemiology Simulator",
+          tags: ["JavaScript", "HTML5 Canvas", "SEIRD Model", "CSV Export"],
+          summary: "Browser-based SEIRD compartmental and agent epidemiology simulator with tunable transmission, recovery, mortality, vaccination, and mutation parameters. Tracks live R₀/Rₜ trajectories across 10 disease presets and exports matching synthetic datasets to CSV.",
+          body: "[JavaScript, HTML5 Canvas] Client-side SEIRD epidemiology simulator with tunable transmission, vaccination, and mutation parameters, live R0/Rt tracking, 10 scenario presets, and CSV export. https://gustavochanchien.github.io/outbreak-simulator/",
           images: [
             {
-              url: "images/epi.png",
-              alt: "Pregunton Surveys dashboard"
-            },
+              url: "images/epi.webp",
+              alt: "Outbreak Simulator live SEIRD agent canvas and epidemic curve charts"
+            }
+          ],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/outbreak-simulator/" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/outbreak-simulator" }
           ]
         },
         {
-          label: "Pathfinding Experiment",
-          title: "A pathfinding lab that uses real road speed as costs",
-          body: `[JavaScript, MapLibre GL JS, Overpass API] Learning about pathfinding algorithms and thought this would be a fun way to see how different ones performed on real road data. It's interesting how greedy will not take highways and A*'s accuracy. https://gustavochanchien.github.io/pathfinding-experiment/`,
-          images: [
-            {
-              url: "images/preview-screenshots/pathfinding2.png",
-              alt: "Pathfinding many agents"
-            },
-            {
-              url: "images/preview-screenshots/pathfinding1.png",
-              alt: "Pathfinding few agents"
-            },
+          label: "ECG & VCG Simulator",
+          category: "Biomedical · Canvas",
+          title: "12-Lead ECG & 3D Vectorcardiogram Simulator",
+          tags: ["JavaScript", "HTML5 Canvas", "3D Cardiac Vector"],
+          summary: "Interactive 12-lead ECG and vectorcardiogram teaching tool that projects all leads from a shared synthetic 3D cardiac dipole vector. Includes 15+ rhythm and morphology presets (AFib, LBBB, STEMI, VT, Long QT) for exploring arrhythmia geometry.",
+          body: "[JavaScript, HTML5 Canvas] Interactive 12-lead ECG and 3D vectorcardiogram simulator with 15+ rhythm and morphology presets for teaching cardiac arrhythmias. https://gustavochanchien.github.io/ecg-vector-simulator/",
+          images: [],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/ecg-vector-simulator/" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/ecg-vector-simulator" }
           ]
         },
         {
-          label: "Workout App Concept",
-          title: "A concept for a workout app that uses optimal timing",
-          body: `[JavaScript] A concept for a workout tracker app that helps you learn optimal timing for rests, concentric, and eccentric movements, and track your PRs. https://gustavochanchien.github.io/workout-concept/`,
+          label: "Balloon Swarm Display",
+          category: "WebGL · Vision",
+          title: "Interactive Mass Ascension Balloon Simulator",
+          tags: ["Three.js", "WebGL", "MediaPipe Vision", "GLSL Shaders"],
+          summary: "Instanced WebGL hot air balloon swarm featuring custom envelope pattern shaders, buoyancy-driven physics, mouse hover interaction, and optional webcam hand, wrist, or full-body tracking via MediaPipe.",
+          body: "[Three.js, WebGL, MediaPipe Vision, GLSL] Instanced 3D hot air balloon swarm with custom shaders, buoyancy physics, and optional webcam hand/pose tracking via MediaPipe. https://gustavochanchien.github.io/balloon-simulator/",
           images: [
             {
-              url: "images/preview-screenshots/workout.png",
-              alt: "Workout Timer"
+              url: "images/preview-screenshots/interactive_balloons.webp",
+              alt: "Instanced Three.js hot air balloon swarm simulation"
+            }
+          ],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/balloon-simulator/" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/balloon-simulator" }
+          ]
+        },
+        {
+          label: "Albuquerque Box Sim",
+          category: "3D · Physics",
+          title: "Albuquerque Box Hot Air Balloon Flight Sandbox",
+          tags: ["JavaScript", "MapLibre GL", "HTML5 Canvas", "WebGL"],
+          summary: "3D wind-layer and balloon buoyancy sandbox set over Albuquerque terrain. Models the famous Albuquerque Box wind-shear pattern with procedural multi-layer wind vectors, particle trails, terrain extrusion, and camera presets.",
+          body: "[JavaScript, MapLibre GL, HTML5 Canvas, WebGL] 3D hot air balloon and multi-layer wind-field flight sandbox over Albuquerque terrain. https://gustavochanchien.github.io/albuquerque-box-game/",
+          images: [
+            {
+              url: "images/preview-screenshots/boxsim.webp",
+              alt: "Albuquerque Box 3D balloon wind-layer simulation"
+            }
+          ],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/albuquerque-box-game/" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/albuquerque-box-game" }
+          ]
+        },
+        {
+          label: "R/C Balloon Telemetry",
+          category: "ESP32 · IoT",
+          title: "ESP32 Telemetry & Lift Dashboard for R/C Balloons",
+          tags: ["C++", "ESP32", "I2C", "DHT11 / MPL3115A2", "OLED", "Web UI"],
+          summary: "Embedded ESP32 sensor module reading envelope infrared temperature, ambient humidity, barometric pressure, and altitude—serving a real-time Wi-Fi web dashboard with flight timer and live buoyancy lift calculations for physics demonstrations.",
+          body: "[C++, ESP32, I2C, Web UI] Embedded ESP32 telemetry system for R/C hot air balloons serving a live Wi-Fi dashboard with temperature, altitude, and estimated lift calculations. https://github.com/gustavochanchien/ESP32_Basic_Telemetry",
+          images: [
+            {
+              url: "images/telemetry.webp",
+              alt: "Live R/C hot air balloon flight with real-time ESP32 telemetry dashboard"
             },
+            {
+              url: "images/telemetry2.webp",
+              alt: "ESP32 breadboard prototype with MPL3115A2 altimeter, DHT11 sensor, and OLED display"
+            }
+          ],
+          links: [
+            { label: "GitHub", url: "https://github.com/gustavochanchien/ESP32_Basic_Telemetry" }
           ]
         },
         {
           label: "Projector Light Show",
-          title: "A laser-like smoky light show",
-          body: `[JavaScript, HTML5 Canvas, Web Audio API] A browser-based, real-time projector and light-show visualizer inspired by Blaize V3, rebuilt from the ground up using HTML5 Canvas and JavaScript to run entirely in the browser. It features 30+ animated presets, beat-reactive visuals, real-time controls, and a pop-out control panel optimized for live projector and dual-screen setups. https://gustavochanchien.github.io/projector-light-show/`,
+          category: "Web Audio · Visuals",
+          title: "Real-Time Audio-Reactive Projector Light Show",
+          tags: ["JavaScript", "HTML5 Canvas", "Web Audio API"],
+          summary: "Browser-based laser and volumetric light-show visualizer inspired by Blaize V3. Includes 30+ animated presets, BPM tap/sync controls, microphone-reactive beat detection, and a dual-screen pop-out control panel built for live projection.",
+          body: "[JavaScript, HTML5 Canvas, Web Audio API] Real-time browser light-show visualizer with 30+ presets, beat detection, and a dual-screen pop-out controller for live projection. https://gustavochanchien.github.io/projector-light-show/",
           images: [
             {
-              url: "images/preview-screenshots/lightshow.png",
-              alt: "Dashboard View"
-            },
-            {
-              url: "images/preview-screenshots/lightshow.png",
-              alt: "Live picture"
-            },
+              url: "images/preview-screenshots/lightshow.webp",
+              alt: "Projector Light Show preset visualizer and live control interface"
+            }
+          ],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/projector-light-show/" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/projector-light-show" }
           ]
         },
         {
-          label: "Phoenix Rising Homepage",
-          title: "The webpage for Phoenix Rising R/C Balloon Group",
-          body: `[JavaScript, Google Drive] Static informational webpage for the R/C Balloon Group. https://phoenixrisingballoonclub.web.app`,
-          images: [
-            {
-              url: "images/preview-screenshots/pr.png", 
-              alt: "Phoenix Rising Webpage"
-            },
+          label: "BoidAI",
+          category: "Neuroevolution · Canvas",
+          title: "BoidAI — Neuroevolutionary Swarm Flocking",
+          tags: ["JavaScript", "HTML5 Canvas", "Neural Networks", "Genetic Algorithms"],
+          summary: "Emergent swarm intelligence sandbox combining classic boid flocking behaviors with compact neural-network controllers evolved across generations via genetic algorithms directly on an interactive HTML5 Canvas.",
+          body: "[JavaScript, HTML5 Canvas, Neural Networks, Genetic Algorithms] Emergent swarm intelligence sandbox combining boid flocking with neural networks evolved through genetic algorithms. https://github.com/gustavochanchien/boidAI",
+          images: [],
+          links: [
+            { label: "GitHub", url: "https://github.com/gustavochanchien/boidAI" }
           ]
-        },
+        }
       ]
     },
+
     {
-      id: "tools-scripts",
-      tabLabel: "Tools & Scripts",
-      title: "Tools and Scripts.",
-      description: `A collection of useful utilities and resources. Most are for processing REDCap files, some operations are quite easy to do in R or other statistical software, but wanted to make such operations more accessible. These include a script to merge columns that have been filled out in alternate languages using different column names, a script to replace data with the dictionary text replacements, and a script that manually downloads REDCap data and updates Tableau Public dashboards so they can be kept live without a premium subscription.`,
+      id: "extensions",
+      tabLabel: "Extensions",
+      title: "Browser & Editor Extensions",
+      description: "Focused Manifest V3 Chrome extensions and VS Code utilities with zero remote dependencies.",
       items: [
         {
-          label: "Color Masking Lat Lon Extractor",
-          title: "A script for extracting the Lat Lon from an image of points",
-          body: `[Python, OpenCV] A python notebook that extracts spatial features from a static map image (e.g., green symbols or markers) that represent locations in Albuquerque. The motivation behind this script is to bypass the high costs of accessing this data from NMDOT (~$2,000) by extracting the information manually using computer vision and georeferencing techniques. https://github.com/gustavochanchien/nm-2023-alcohol-crash-data`,
+          label: "ThemeAny",
+          category: "Chrome · Manifest V3",
+          title: "ThemeAny — Semantic True Dark Mode",
+          tags: ["JavaScript", "Chrome Manifest V3", "CSS"],
+          summary: "Chrome extension that applies semantic dark themes inspired by VS Code (10 built-in palettes including Monokai Pro, Dracula, and Nord Deep) to any site, with per-domain auto-apply rules and 100% local execution.",
+          body: "[JavaScript, Chrome Manifest V3, CSS] Semantic dark-mode Chrome extension with 10 VS Code-style themes, auto-apply rules, and fully local execution. https://github.com/gustavochanchien/themeany-true-darkmode",
           images: [
             {
-              url: "https://github.com/gustavochanchien/nm-2023-alcohol-crash-data/blob/main/images/finaloutput.png?raw=true", 
-              alt: "Crash Data"
+              url: "images/preview-screenshots/themeany0.webp",
+              alt: "ThemeAny theme picker popup"
             },
+            {
+              url: "images/preview-screenshots/themeany1.webp",
+              alt: "Original light webpage before ThemeAny"
+            },
+            {
+              url: "images/preview-screenshots/themeany2.webp",
+              alt: "Webpage styled with ThemeAny semantic dark theme"
+            }
+          ],
+          links: [
+            { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/themeany/kjihonkoamigalhkfmndehdkfnldjpfi" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/themeany-true-darkmode" }
           ]
         },
         {
-          label: "Language Column Merger",
-          title: "Merger for multiple language surveys",
-          body: `[Python] A quick python script that will combine any two matching columns that have a language differentiator. It's common in REDCap to not use the language feature because of later bugs and customization issues, so often we create two separate fields that show or hide based on the language. This can be accomplished easily in R or any data language, but this is just a visual way that lets you confirm the match-ups. [LINK]`
+          label: "Footer Window Organizer",
+          category: "Chrome · Manifest V3",
+          title: "Footer Visual Window Organizer (Chrome Peacock)",
+          tags: ["JavaScript", "Chrome Manifest V3", "Sharp"],
+          summary: "Lightweight Chrome extension inspired by Peacock for VS Code. Assigns a subtle distinct color accent to each browser window so multi-window workflows stay visually scannable at a glance.",
+          body: "[JavaScript, Chrome Manifest V3, Sharp] Assigns distinct color accents to Chrome windows for visual organization, inspired by VS Code Peacock. https://github.com/gustavochanchien/foot-organizer",
+          images: [
+            {
+              url: "images/preview-screenshots/chromepeacock.webp",
+              alt: "Footer Visual Window Organizer window color bar preview"
+            }
+          ],
+          links: [
+            { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/chrome-peacock/gejflhnnmkkpegbemjefeghkolmjjjlp" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/foot-organizer" }
+          ]
         },
         {
-          label: "Dictionary Combine",
-          title: "For combining the dictionary with the data",
-          body: `[Python, OpenCV] Uses the REDCap dictionary from a project to add descriptions and generally make the REDCap data exports easier to read with options to include different components or replace different responses (some or all). [LINK]`
-        },
-        {
-          label: "Tableau Public Automatic Uplaoder",
-          title: "Automatically pulls weekly redcap data and updates Tableau Public Repositories",
-          body: `[Python, PythonUI] PythonUI script that will automatically pull the latests data from a REDCap API and then open Tableau and update 30 public dashboards for a COVID project [LINK]`
-        },
+          label: "Finder Tag Colors",
+          category: "VS Code Extension",
+          title: "VS Code Finder Tag Colors for macOS",
+          tags: ["TypeScript", "VS Code API", "macOS xattr"],
+          summary: "Zero-configuration VS Code extension that reads macOS Finder tag metadata from filesystem extended attributes and tints matching files and folders inside the Explorer tree.",
+          body: "[TypeScript, VS Code API, macOS xattr] Zero-config VS Code extension that mirrors macOS Finder tag colors directly onto files and folders in the Explorer. https://github.com/gustavochanchien/vscode-finder-tag-colors",
+          images: [],
+          links: [
+            { label: "GitHub", url: "https://github.com/gustavochanchien/vscode-finder-tag-colors" }
+          ]
+        }
       ]
     },
+
     {
-      id: "other",
-      tabLabel: "Miscellaneous Projects",
-      title: "Other Projects",
-      description: `All the other random stuff I've made.`,
+      id: "archive",
+      tabLabel: "Archive",
+      title: "Archive & Experiments",
+      description: "Earlier UI studies, community sites, and previous portfolio iterations preserved for reference.",
       items: [
+        {
+          label: "Workout Timing Concept",
+          category: "UI Concept",
+          title: "Tempo & Rest-Interval Workout Tracker Concept",
+          tags: ["JavaScript", "HTML / CSS"],
+          summary: "Interactive workout timer concept focused on structured concentric/eccentric lifting tempos, rest intervals, and personal-record tracking.",
+          body: "[JavaScript] Concept workout tracker focused on concentric/eccentric lifting tempo, rest intervals, and PR logging. https://gustavochanchien.github.io/workout-concept/",
+          images: [
+            {
+              url: "images/preview-screenshots/workout.webp",
+              alt: "Workout timing tracker interface concept"
+            }
+          ],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/workout-concept/" }
+          ]
+        },
+        {
+          label: "Phoenix Rising",
+          category: "Community Site",
+          title: "Phoenix Rising R/C Balloon Club Website",
+          tags: ["JavaScript", "Firebase Hosting", "Google Drive"],
+          summary: "Static informational website built for the Phoenix Rising R/C Hot Air Balloon Group with photo galleries and event information.",
+          body: "[JavaScript, Firebase Hosting] Static community site for the Phoenix Rising R/C Hot Air Balloon Group. https://phoenixrisingballoonclub.web.app",
+          images: [
+            {
+              url: "images/preview-screenshots/pr.webp",
+              alt: "Phoenix Rising R/C Balloon Club homepage"
+            }
+          ],
+          links: [
+            { label: "Live Site", url: "https://phoenixrisingballoonclub.web.app" }
+          ]
+        },
+        {
+          label: "XP Desktop",
+          category: "Retro UI",
+          title: "Windows XP Interactive Desktop Portfolio",
+          tags: ["Vanilla JavaScript", "Canvas API", "Drag & Drop", "localStorage"],
+          summary: "Earlier creative portfolio built in vanilla JavaScript as a working Windows XP desktop—complete with draggable icons, start menu, live weather taskbar, and launchable app windows.",
+          body: "[Vanilla JavaScript, Canvas API] Creative portfolio built as an interactive Windows XP desktop with draggable icons, start menu, and app windows. https://gustavochanchien.github.io/xp-desktop/",
+          images: [],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/xp-desktop/" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/xp-desktop" }
+          ]
+        },
+        {
+          label: "Balloon Shader Tuner",
+          category: "WebGL Study",
+          title: "Hot Air Balloon Visual Parameter Tuner",
+          tags: ["JavaScript", "Three.js"],
+          summary: "Interactive Three.js sandbox built to tune balloon geometry, lighting, and flight behavior for the portfolio hero banner.",
+          body: "[JavaScript, Three.js] Interactive Three.js sandbox for tuning hot air balloon appearance and motion parameters. https://gustavochanchien.github.io/balloon-simulator/original_simulation/original_index.html",
+          images: [],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/balloon-simulator/original_simulation/original_index.html" }
+          ]
+        },
+        {
+          label: "CSS Tabs Lab",
+          category: "CSS Utility",
+          title: "Inverted-Radius CSS Tab Parameter Tester",
+          tags: ["JavaScript", "CSS Masks"],
+          summary: "Small slider-driven workbench created to tune radial-mask corner curves and stress-test edge cases for CSS folder-tab components.",
+          body: "[JavaScript, CSS Masks] Interactive slider workbench for tuning inverted-radius CSS folder-tab parameters. https://gustavochanchien.github.io/tab-design-tester/",
+          images: [],
+          links: [
+            { label: "Live Demo", url: "https://gustavochanchien.github.io/tab-design-tester/" }
+          ]
+        },
         {
           label: "Portfolio v1",
-          title: "The original version of this site",
-          body: `[JavaScript, Three.js, CSS] The first iteration of this portfolio — softer corners, a sky-gradient hero with a 3D lantern simulation, and a sliding project carousel. Kept around as a reference. https://gustavochanchien.github.io/index_old.html`,
-        },
-        {
-          label: "VectorCardiogram and ECG Simulator",
-          title: "A simulator to compare ECG and Vectorcardiogram outputs",
-          body: `[JavaScript, HTML5 Canvas] Vectorcardiograms were the original way to read heart rhythms but they were phased out and now mostly used for specialty diagnostic tests. My grandpa originally learned to read vectorcardiograms and I made this simulator so he could explain it better. Not medically accurate. https://gustavochanchien.github.io/ecg-vector-simulator/`
-        },
-        {
-          label: "CSS Tabs",
-          title: "A quick webapp for tuning the tab parameters",
-          body: `[JavaScript, CSS] I needed to adjust the tabs for this website's cards and navbars and so I wanted to experiment with them a bunch, so I made this quick website with sliders so I can adjust it and see what works and where it breaks. https://gustavochanchien.github.io/tab-design-tester/`
-        },
-        {
-          label: "Hot Air Balloon Simulator",
-          title: "A quick webapp for tuning the parameters on the hot air balloons on my page",
-          body: `[JavaScript, 3DJS] A little website to help tune the appearance of the hot air ballons for my welcome banner, but also a fun interactive website, I'm thinking about connecting tis up with a Kinect or something because the balloon museum has a similar display but it's not really aligned with the hot air balloon theme so I think it would be cool (note to self). https://gustavochanchien.github.io/balloon-simulator/original_simulation/original_index.html`
-        },
-        {
-          label: "Portfolio XP Windows Clone",
-          title: "My old portfolio page",
-          body: `[JavaScript] My old portfolio, a cool simulation of the Windows XP with working windows and desktop. https://gustavochanchien.github.io/xp-desktop/`
-        },
+          category: "Legacy Site",
+          title: "Original Portfolio Iteration (v1)",
+          tags: ["JavaScript", "Three.js", "CSS"],
+          summary: "The first version of this portfolio—featuring rounded cards, a sky-gradient hero banner, interactive balloon burners, and a sliding project carousel.",
+          body: "[JavaScript, Three.js, CSS] First iteration of this portfolio with a sky-gradient hero banner and sliding project carousel. https://gustavochanchien.github.io/index_old.html",
+          images: [],
+          links: [
+            { label: "View Archive", url: "https://gustavochanchien.github.io/index_old.html" }
+          ]
+        }
       ]
     }
   ]
