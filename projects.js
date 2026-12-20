@@ -416,7 +416,7 @@ window.projectsData = {
           title: "Footer Visual Window Organizer (Chrome Peacock)",
           tags: ["JavaScript", "Chrome Manifest V3", "Sharp"],
           summary: "Lightweight Chrome extension inspired by Peacock for VS Code. Assigns a subtle distinct color accent to each browser window so multi-window workflows stay visually scannable at a glance.",
-          body: "[JavaScript, Chrome Manifest V3, Sharp] Assigns distinct color accents to Chrome windows for visual organization, inspired by VS Code Peacock. https://github.com/gustavochanchien/foot-organizer",
+          body: "[JavaScript, Chrome Manifest V3, Sharp] Assigns distinct color accents to Chrome windows for visual organization, inspired by VS Code Peacock. https://github.com/gustavochanchien/footer-organizer",
           images: [
             {
               url: "images/preview-screenshots/chromepeacock.webp",
@@ -425,7 +425,7 @@ window.projectsData = {
           ],
           links: [
             { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/chrome-peacock/gejflhnnmkkpegbemjefeghkolmjjjlp" },
-            { label: "GitHub", url: "https://github.com/gustavochanchien/foot-organizer" }
+            { label: "GitHub", url: "https://github.com/gustavochanchien/footer-organizer" }
           ]
         },
         {
