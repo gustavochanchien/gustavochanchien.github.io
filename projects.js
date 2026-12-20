@@ -47,6 +47,27 @@ window.projectsData = {
       items: [
         {
           featured: true,
+          label: "TinyTools",
+          category: "Research Paper · Embedded ML",
+          title: "TinyTools — Sub-10 MB Tool-Calling LLMs for Microcontrollers",
+          tags: ["PyTorch", "C99", "ESP32-S3", "INT4 Q4_0", "MTP-3", "SpanTrie FSM"],
+          summary: "Research preprint and zero-dependency C99 firmware introducing a family of 0.36–4.40 MB 4-bit (Q4_0) tool-calling language models running natively on an $8 Seeed Studio XIAO ESP32-S3 Sense (8 MB PSRAM). Combines balanced byte-safe vocabulary pruning, replay + forward-KL forgetting preservation, <2 KB SpanTrie constrained decoding, lossless MTP-3 speculative decoding, and RelaxQAT—reaching 80.4% Clean EM and 70.3% real Whisper ASR EM on TinyTools-8M (5.46 MB RAM) and 25.4 tok/s on real ESP32-S3 silicon on TinyTools-1M.",
+          body: "[PyTorch, C99, ESP32-S3, INT4 Q4_0, MTP-3] Research paper and C99 firmware for 0.36–4.40 MB 4-bit tool-calling language models executing natively on an ESP32-S3 microcontroller. https://doi.org/10.13140/RG.2.2.17187.69926",
+          images: [
+            {
+              url: "images/preview-screenshots/tinytools-pipeline.webp",
+              alt: "TinyTools SFT, forgetting-preservation, and ESP32-S3 deployment pipeline overview",
+              fit: "contain"
+            }
+          ],
+          links: [
+            { label: "ResearchGate Paper (DOI)", url: "https://doi.org/10.13140/RG.2.2.17187.69926" },
+            { label: "Paper PDF", url: "https://github.com/gustavochanchien/TinyTools/blob/main/paper/tinytools.pdf" },
+            { label: "GitHub", url: "https://github.com/gustavochanchien/TinyTools" }
+          ]
+        },
+        {
+          featured: true,
           label: "CrossDeck",
           category: "Embedded OS · Open Source",
           title: "CrossDeck — Pocket E-Ink OS for Xteink & ESP32",

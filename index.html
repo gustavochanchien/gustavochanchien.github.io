@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     name="description"
-    content="Portfolio of Gustavo Chanchien — full-stack developer and data analyst building open-source tools, public health &amp; civic data systems, embedded firmware, and interactive visualizations."
+    content="Portfolio of Gustavo Chanchien — full-stack developer and data analyst building embedded ML &amp; E-Ink firmware, open-source tools, public health &amp; civic data systems, and interactive visualizations."
   />
   <title>Gustavo Chanchien — Portfolio</title>
   <meta name="author" content="Gustavo Chanchien" />
@@ -13,31 +13,48 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Gustavo Chanchien" />
   <meta property="og:title" content="Gustavo Chanchien — Full-Stack Developer &amp; Data Analyst" />
-  <meta property="og:description" content="Open-source software, public health &amp; civic data systems, embedded E-Ink firmware, and interactive WebGL visualizations." />
+  <meta property="og:description" content="Embedded ML research, open-source software, public health &amp; civic data systems, E-Ink firmware, and interactive WebGL visualizations." />
   <meta property="og:url" content="https://gustavochanchien.github.io/" />
   <meta property="og:image" content="https://gustavochanchien.github.io/images/profile.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gustavo Chanchien — Portfolio" />
-  <meta name="twitter:description" content="Open-source software, public health &amp; civic data systems, embedded E-Ink firmware, and interactive WebGL visualizations." />
+  <meta name="twitter:description" content="Embedded ML research, open-source software, public health &amp; civic data systems, E-Ink firmware, and interactive WebGL visualizations." />
   <meta name="twitter:image" content="https://gustavochanchien.github.io/images/profile.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Gustavo Chanchien",
-    "alternateName": "gustavochanchien",
-    "url": "https://gustavochanchien.github.io/",
-    "image": "https://gustavochanchien.github.io/images/profile.png",
-    "jobTitle": "Full-Stack Developer & Data Analyst",
-    "homeLocation": {
-      "@type": "Place",
-      "name": "Albuquerque, New Mexico"
-    },
-    "sameAs": [
-      "https://github.com/gustavochanchien",
-      "https://www.linkedin.com/in/gustavochanchien/",
-      "https://www.researchgate.net/profile/Gustavo-Chanchien",
-      "https://medium.com/@gustavo.chanchien"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://gustavochanchien.github.io/#person",
+        "name": "Gustavo Chanchien",
+        "alternateName": "gustavochanchien",
+        "url": "https://gustavochanchien.github.io/",
+        "image": "https://gustavochanchien.github.io/images/profile.png",
+        "jobTitle": "Full-Stack Developer & Data Analyst",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Albuquerque, New Mexico"
+        },
+        "sameAs": [
+          "https://github.com/gustavochanchien",
+          "https://www.linkedin.com/in/gustavochanchien/",
+          "https://www.researchgate.net/profile/Gustavo-Chanchien",
+          "https://orcid.org/0009-0005-0963-7520",
+          "https://medium.com/@gustavo.chanchien"
+        ]
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "TinyTools: Specializing Sub-10 MB Language Models for Embedded Tool-Calling on Microcontrollers",
+        "author": {
+          "@id": "https://gustavochanchien.github.io/#person"
+        },
+        "datePublished": "2026-12",
+        "identifier": "https://doi.org/10.13140/RG.2.2.17187.69926",
+        "url": "https://doi.org/10.13140/RG.2.2.17187.69926",
+        "sameAs": "https://github.com/gustavochanchien/TinyTools"
+      }
     ]
   }
   </script>
@@ -537,6 +554,23 @@
       grid-column: 1 / -1;
       border-right: none;
     }
+    /* Lead flagship card spans full width when featured count is odd */
+    .featured-grid--lead .card:first-child {
+      grid-column: 1 / -1;
+      border-right: none;
+    }
+    .featured-grid--lead .card:first-child .card-body {
+      max-width: 82ch;
+    }
+    .featured-grid--lead .card:nth-child(2n) {
+      border-right: var(--rule) solid var(--ink);
+    }
+    .featured-grid--lead .card:nth-child(2n + 1) {
+      border-right: none;
+    }
+    .featured-grid--lead .card:nth-last-child(2) {
+      border-bottom: none;
+    }
 
     .card--featured {
       padding: 28px 26px;
@@ -613,6 +647,13 @@
     }
     .card-images img:last-child { border-right: none; }
     .card-images img:hover { opacity: 0.86; }
+    .card-images img.img--contain {
+      aspect-ratio: auto;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 12px;
+      max-height: 360px;
+    }
 
     .card-links {
       margin-top: auto;
@@ -769,8 +810,12 @@
         border-bottom: var(--rule) solid var(--ink);
       }
       .featured-grid .card:nth-last-child(2):nth-child(odd),
-      .grid .card:nth-last-child(2):nth-child(odd) {
+      .grid .card:nth-last-child(2):nth-child(odd),
+      .featured-grid--lead .card:nth-last-child(2) {
         border-bottom: var(--rule) solid var(--ink);
+      }
+      .featured-grid--lead .card:nth-child(2n) {
+        border-right: none;
       }
       .featured-grid .card:last-child,
       .grid .card:last-child {
@@ -887,12 +932,14 @@
             </h1>
             <div class="hero-rule"></div>
             <p class="hero-tagline">
-              Open-source tools, public-health &amp; civic data systems,
-              embedded E-Ink firmware, and interactive visualizations.
+              Open-source tools, embedded ML &amp; E-Ink firmware,
+              public-health &amp; civic data systems, and interactive visualizations.
             </p>
             <div class="hero-actions">
               <a href="#featured" class="hero-btn hero-btn--primary">Featured Work &darr;</a>
-              <a href="https://github.com/gustavochanchien" target="_blank" rel="noreferrer" class="hero-btn">GitHub Profile &nearr;</a>
+              <a href="https://github.com/gustavochanchien" target="_blank" rel="me noreferrer" class="hero-btn">GitHub &nearr;</a>
+              <a href="https://www.linkedin.com/in/gustavochanchien/" target="_blank" rel="me noreferrer" class="hero-btn">LinkedIn &nearr;</a>
+              <a href="https://www.researchgate.net/profile/Gustavo-Chanchien" target="_blank" rel="me noreferrer" class="hero-btn">ResearchGate &nearr;</a>
             </div>
           </div>
 
@@ -903,7 +950,7 @@
             </div>
             <div>
               <span class="mono">Domains</span>
-              <p>Public health, civic data, GIS &amp; embedded E&#8209;Ink</p>
+              <p>Embedded ML, public health, civic data &amp; E&#8209;Ink</p>
             </div>
             <div>
               <span class="mono">Practice</span>
@@ -951,8 +998,8 @@
           </div>
           <div class="right">
             <p class="section-desc">
-              Recent flagship builds spanning embedded E-Ink firmware, civic finance data pipelines,
-              community survey infrastructure, and interactive epidemiology simulations.
+              Recent flagship work spanning microcontroller language-model research, embedded E-Ink firmware,
+              civic finance data pipelines, community survey infrastructure, and interactive epidemiology simulations.
             </p>
           </div>
         </div>
@@ -1073,7 +1120,7 @@
           .slice(0, 3)
           .map(
             (img) =>
-              `<img src="${escape(img.url)}" alt="${escape(img.alt || item.title || "")}" loading="lazy" />`
+              `<img src="${escape(img.url)}" alt="${escape(img.alt || item.title || "")}"${img.fit === "contain" ? ' class="img--contain"' : ""} loading="lazy" />`
           )
           .join("");
 
@@ -1111,6 +1158,9 @@
       // Render Featured Highlights
       const featuredItems = allItems.filter((item) => item.featured);
       if (featuredEl && featuredItems.length) {
+        if (featuredItems.length % 2 === 1) {
+          featuredEl.classList.add("featured-grid--lead");
+        }
         featuredItems.forEach((item, idx) => {
           featuredEl.appendChild(renderCard(item, idx, true));
         });
