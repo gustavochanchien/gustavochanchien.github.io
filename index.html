@@ -654,6 +654,10 @@
       padding: 12px;
       max-height: 360px;
     }
+    .card-images img.img--photo-contain {
+      object-fit: contain;
+      background: transparent;
+    }
 
     .card-links {
       margin-top: auto;
@@ -1118,10 +1122,15 @@
 
         const images = (item.images || [])
           .slice(0, 3)
-          .map(
-            (img) =>
-              `<img src="${escape(img.url)}" alt="${escape(img.alt || item.title || "")}"${img.fit === "contain" ? ' class="img--contain"' : ""} loading="lazy" />`
-          )
+          .map((img) => {
+            const cls =
+              img.fit === "contain"
+                ? ' class="img--contain"'
+                : img.fit === "photo-contain"
+                  ? ' class="img--photo-contain"'
+                  : "";
+            return `<img src="${escape(img.url)}" alt="${escape(img.alt || item.title || "")}"${cls} loading="lazy" />`;
+          })
           .join("");
 
         const links = (item.links || [])
