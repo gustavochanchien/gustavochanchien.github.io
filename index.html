@@ -658,6 +658,10 @@
       object-fit: contain;
       background: transparent;
     }
+    .card-images img.img--portrait {
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
 
     .card-links {
       margin-top: auto;
@@ -1128,7 +1132,9 @@
                 ? ' class="img--contain"'
                 : img.fit === "photo-contain"
                   ? ' class="img--photo-contain"'
-                  : "";
+                  : img.fit === "portrait"
+                    ? ' class="img--portrait"'
+                    : "";
             return `<img src="${escape(img.url)}" alt="${escape(img.alt || item.title || "")}"${cls} loading="lazy" />`;
           })
           .join("");

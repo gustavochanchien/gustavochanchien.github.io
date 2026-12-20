@@ -9,8 +9,8 @@ window.projectsData = {
       loading: "eager"
     },
     {
-      imageUrl: "images/preview-screenshots/crossdeck-apps.webp",
-      alt: "CrossDeck Apps Launcher running on an Xteink X3 e-reader",
+      imageUrl: "images/preview-screenshots/crossdeck-dashboard.webp",
+      alt: "CrossDeck live Daily Dashboard and UI demo on an Xteink X3 e-reader",
       href: "https://github.com/gustavochanchien/CrossDeck",
       openInNewTab: true,
       loading: "lazy"
@@ -76,9 +76,14 @@ window.projectsData = {
           body: "[C++, ESP32-C3/S3, WebAssembly, ESP-NOW, PlatformIO, PWA] Open-source pocket E-Ink OS engineered to run inside 400 KB SRAM with EPUB reading, sandboxed wasm3 apps, native Anki flashcards, ESP-NOW multiplayer, and a browser USB-C Web Studio. https://github.com/gustavochanchien/CrossDeck",
           images: [
             {
+              url: "images/preview-screenshots/crossdeck-dashboard.webp",
+              alt: "CrossDeck live Daily Dashboard and UI demo on an Xteink X3 e-reader",
+              fit: "portrait"
+            },
+            {
               url: "images/preview-screenshots/crossdeck-apps.webp",
               alt: "CrossDeck Apps Launcher running on an Xteink X3 e-reader",
-              fit: "photo-contain"
+              fit: "portrait"
             }
           ],
           links: [
