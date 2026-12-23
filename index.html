@@ -52,16 +52,13 @@
     td { vertical-align: top; }
     .avatar { display: block; height: 86px; width: auto; }
     .dog { font-size: 12px; line-height: 1.15; margin: 0; cursor: pointer; user-select: none; }
-    .feat-img { display: block; width: 168px; height: 105px; object-fit: cover; border: 1px solid #000; background: #f5f5f2; box-sizing: border-box; cursor: zoom-in; }
-    .feat-img.contain { object-fit: contain; background: #fff; padding: 3px; }
-    .meta { font: 12px monospace; color: #444; }
+    .feat-img { display: block; width: 128px; height: 80px; object-fit: cover; border: 1px solid #000; background: #f5f5f2; box-sizing: border-box; cursor: zoom-in; }
+    .feat-img.contain { object-fit: contain; background: #fff; padding: 2px; }
     .shrug { color: #fff; }
     html.dark, html.dark body { background: #111; color: #e8e8e8; }
     html.dark a { color: #7db4ff; }
     html.dark a:visited { color: #c79cff; }
-    html.dark .meta { color: #aaa; }
     html.dark .shrug { color: #111; }
-    html.dark td[bgcolor] { background: #1b1b1b; }
     html.dark table[border="1"], html.dark table[border="1"] td, html.dark hr { border-color: #444; }
     html.dark .feat-img { border-color: #555; background: #1b1b1b; }
     html.dark .feat-img.contain { background: #fff; }
@@ -128,68 +125,68 @@
 
   <h2 id="featured">Featured Work</h2>
 
-  <table border="1" cellpadding="7" cellspacing="0" width="100%">
+  <table border="1" cellpadding="5" cellspacing="0" width="100%">
     <tr>
-      <td class="stack" width="180" bgcolor="#f8f8f5">
+      <td class="stack" width="134">
+        <img src="images/preview-screenshots/roundhouserunner.jpg" alt="Roundhouse Runner New Mexico legislative bills, budget, and hearing dashboard" class="feat-img" data-zoom />
+      </td>
+      <td class="stack">
+        <b>Roundhouse Runner &mdash; New Mexico Capitol Record</b> &mdash;
+        <a href="https://roundhouserunner.com" target="_blank" rel="noreferrer">[Live Site]</a><br />
+        New Mexico legislative platform tracking bills, floor &amp; committee votes, verified hearing transcripts, FY budget breakdowns, and campaign finance across sessions.<br />
+        <small><tt>JavaScript &middot; Python &middot; faster-whisper &middot; LegiScan &middot; NM CFIS &middot; OpenFEC</tt></small>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="stack" width="134">
         <img src="images/preview-screenshots/tinytools-pipeline.webp" alt="TinyTools SFT, forgetting-preservation, and ESP32-S3 deployment pipeline" class="feat-img contain" data-zoom />
       </td>
       <td class="stack">
-        <div class="meta">Research Paper &middot; Embedded ML</div>
-        <b>TinyTools &mdash; Sub-10 MB Tool-Calling LLMs for Microcontrollers</b>
-        <p style="margin: 4px 0 6px;">
-          Preprint and zero-dependency C99 firmware introducing 0.36&ndash;4.40 MB 4-bit (<tt>Q4_0</tt>) tool-calling models running natively on an $8 XIAO ESP32-S3 Sense (8 MB PSRAM) with byte-safe vocab pruning, replay + forward-KL forgetting preservation, &lt;2 KB <tt>SpanTrie</tt> decoding, <tt>MTP-3</tt>, and <tt>RelaxQAT</tt> (80.4% Clean EM on 8M; 25.4 tok/s on 1M silicon).
-        </p>
-        <small><tt>PyTorch &middot; C99 &middot; ESP32-S3 &middot; INT4 Q4_0 &middot; MTP-3 &middot; SpanTrie FSM</tt></small><br />
+        <b>TinyTools &mdash; Sub-10 MB Tool-Calling LLMs for Microcontrollers</b> &mdash;
         <a href="https://doi.org/10.13140/RG.2.2.17187.69926" target="_blank" rel="noreferrer">[Paper (DOI)]</a>
         <a href="https://github.com/gustavochanchien/TinyTools/blob/main/paper/tinytools.pdf" target="_blank" rel="noreferrer">[PDF]</a>
-        <a href="https://github.com/gustavochanchien/TinyTools" target="_blank" rel="noreferrer">[GitHub]</a>
+        <a href="https://github.com/gustavochanchien/TinyTools" target="_blank" rel="noreferrer">[GitHub]</a><br />
+        Research preprint and C99 <tt>Q4_0</tt> firmware for 0.36&ndash;4.40 MB tool-calling models on an $8 XIAO ESP32-S3 Sense (80.4% Clean EM on 8M; 25.4 tok/s on 1M silicon).<br />
+        <small><tt>PyTorch &middot; C99 &middot; ESP32-S3 &middot; INT4 Q4_0 &middot; MTP-3 &middot; SpanTrie FSM</tt></small>
       </td>
     </tr>
 
     <tr>
-      <td class="stack" width="180" bgcolor="#f8f8f5">
+      <td class="stack" width="134">
         <img src="images/preview-screenshots/crossdeck-dashboard.webp" alt="CrossDeck live Daily Dashboard on an Xteink X3 e-reader" class="feat-img" data-zoom />
       </td>
       <td class="stack">
-        <div class="meta">Embedded OS &middot; Open Source</div>
-        <b>CrossDeck &mdash; Pocket E-Ink OS for Xteink &amp; ESP32</b>
-        <p style="margin: 4px 0 6px;">
-          Open-source pocket E-Ink OS engineered inside 400 KB SRAM. Pairs an EPUB reader with a sandboxed WebAssembly (<tt>wasm3</tt>) app runtime, SM-2 Anki flashcards, offline 14-day weather, ESP-NOW multiplayer games, 80&ndash;95 ms turbo UI refreshes, and a USB-C Web Studio.
-        </p>
-        <small><tt>C++ &middot; ESP32-C3/S3 &middot; WebAssembly &middot; ESP-NOW &middot; PlatformIO &middot; PWA</tt></small><br />
+        <b>CrossDeck &mdash; Pocket E-Ink OS for Xteink &amp; ESP32</b> &mdash;
         <a href="https://github.com/gustavochanchien/CrossDeck" target="_blank" rel="noreferrer">[GitHub]</a>
-        <a href="https://gustavochanchien.github.io/CrossDeck/" target="_blank" rel="noreferrer">[Web Studio]</a>
+        <a href="https://gustavochanchien.github.io/CrossDeck/" target="_blank" rel="noreferrer">[Web Studio]</a><br />
+        Open-source pocket E-Ink OS in 400 KB SRAM with EPUB reading, sandboxed <tt>wasm3</tt> apps, SM-2 Anki flashcards, offline weather, ESP-NOW games, and a USB-C Web Studio.<br />
+        <small><tt>C++ &middot; ESP32-C3/S3 &middot; WebAssembly &middot; ESP-NOW &middot; PlatformIO &middot; PWA</tt></small>
       </td>
     </tr>
 
     <tr>
-      <td class="stack" width="180" bgcolor="#f8f8f5">
+      <td class="stack" width="134">
         <img src="images/preview-screenshots/legis3.webp" alt="NM Campaign Finance Sankey flow explorer" class="feat-img" data-zoom />
       </td>
       <td class="stack">
-        <div class="meta">Civic Data &middot; ETL</div>
-        <b>NM Legislator Lookup &amp; Campaign Finance Portal</b>
-        <p style="margin: 4px 0 6px;">
-          Address-to-district New Mexico legislator and bill tracker paired with a 1.3+ GB Python ETL pipeline aggregating NM CFIS, OpenFEC, and Senate LDA filings into interactive Sankey and network money-flow views.
-        </p>
-        <small><tt>Python &middot; Node.js &middot; D3 Sankey &middot; MapLibre GL &middot; Firebase</tt></small><br />
+        <b>NM Legislator Lookup &amp; Campaign Finance Portal</b> &mdash;
         <a href="https://legislatorlookup.web.app/" target="_blank" rel="noreferrer">[Legislator Lookup]</a>
-        <a href="https://nmfinancelookup.web.app/" target="_blank" rel="noreferrer">[Finance Portal]</a>
+        <a href="https://nmfinancelookup.web.app/" target="_blank" rel="noreferrer">[Finance Portal]</a><br />
+        Address-to-district NM legislator and bill tracker paired with a 1.3+ GB Python ETL pipeline aggregating NM CFIS, OpenFEC, and Senate LDA filings into Sankey money-flow views.<br />
+        <small><tt>Python &middot; Node.js &middot; D3 Sankey &middot; MapLibre GL &middot; Firebase</tt></small>
       </td>
     </tr>
 
     <tr>
-      <td class="stack" width="180" bgcolor="#f8f8f5">
+      <td class="stack" width="134">
         <img src="images/preview-screenshots/pregunton1.webp" alt="Pregunton survey campaigns dashboard" class="feat-img" data-zoom />
       </td>
       <td class="stack">
-        <div class="meta">Full-Stack &middot; Public Health</div>
-        <b>Pregunton Survey &amp; Field Case-Management Platform</b>
-        <p style="margin: 4px 0 6px;">
-          Bilingual community engagement survey and longitudinal field case-management platform built for Community Health Workers with custom multi-language templates, role-based access control, short-code distribution, and live reporting dashboards.
-        </p>
-        <small><tt>Vue 3 &middot; TypeScript &middot; Firebase &middot; Firestore &middot; Chart.js &middot; Vitest</tt></small><br />
-        <a href="https://pregunton.space" target="_blank" rel="noreferrer">[Live App]</a>
+        <b>Pregunton Survey &amp; Field Case-Management Platform</b> &mdash;
+        <a href="https://pregunton.space" target="_blank" rel="noreferrer">[Live App]</a><br />
+        Bilingual community engagement survey and field case-management app for Community Health Workers with custom multi-language templates, RBAC, and live reporting dashboards.<br />
+        <small><tt>Vue 3 &middot; TypeScript &middot; Firebase &middot; Firestore &middot; Chart.js &middot; Vitest</tt></small>
       </td>
     </tr>
   </table>
