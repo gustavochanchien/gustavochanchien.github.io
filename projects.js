@@ -23,9 +23,9 @@ window.projectsData = {
       loading: "lazy"
     },
     {
-      imageUrl: "images/preview-screenshots/legis3.webp",
-      alt: "New Mexico campaign finance Sankey visualization",
-      href: "https://nmfinancelookup.web.app/",
+      imageUrl: "images/preview-screenshots/roundhouserunner.jpg",
+      alt: "Roundhouse Runner New Mexico legislative bills, budget, and hearing dashboard",
+      href: "https://roundhouserunner.com",
       openInNewTab: true,
       loading: "lazy"
     },
@@ -93,25 +93,38 @@ window.projectsData = {
         },
         {
           featured: true,
-          label: "Legislator & Finance Portal",
-          category: "Civic Data · ETL",
-          title: "NM Legislator Lookup & Campaign Finance Portal",
-          tags: ["Python", "Node.js", "D3 Sankey", "MapLibre GL", "Firebase", "OpenFEC / NM CFIS"],
-          summary: "Civic transparency suite combining address-to-district legislator and bill tracking (LegiScan, Open States, Census TIGERweb, Ballotpedia) with a Python ETL pipeline aggregating 1.3+ GB across NM CFIS, OpenFEC, and Senate LDA filings into interactive Sankey and network money-flow views.",
-          body: "[Python, Node.js, D3 Sankey, MapLibre GL, Firebase] Address-to-district NM legislator and bill tracker paired with a 1.3+ GB campaign finance and lobbying ETL pipeline and interactive Sankey flow explorer. https://legislatorlookup.web.app/",
+          label: "Roundhouse Runner",
+          category: "Civic Data · Legislative",
+          title: "Roundhouse Runner — New Mexico Capitol Record",
+          tags: ["JavaScript", "Python", "faster-whisper", "LegiScan", "NM CFIS", "OpenFEC"],
+          summary: "New Mexico legislative platform tracking bills, floor & committee votes, verified hearing transcripts, FY budget breakdowns, and campaign finance across sessions.",
+          body: "[JavaScript, Python, faster-whisper, LegiScan, NM CFIS, OpenFEC] New Mexico legislative platform tracking bills, floor & committee votes, verified hearing transcripts, FY budget breakdowns, and campaign finance across sessions. https://roundhouserunner.com",
           images: [
             {
-              url: "images/preview-screenshots/legis3.webp",
-              alt: "NM Campaign Finance Sankey flow explorer"
-            },
-            {
-              url: "images/preview-screenshots/legis1.webp",
-              alt: "Legislator Lookup district and bill activity view"
+              url: "images/preview-screenshots/roundhouserunner.jpg",
+              alt: "Roundhouse Runner New Mexico legislative bills, budget, and hearing dashboard"
             }
           ],
           links: [
-            { label: "Legislator Lookup", url: "https://legislatorlookup.web.app/" },
-            { label: "Finance Portal", url: "https://nmfinancelookup.web.app/" }
+            { label: "Live Site", url: "https://roundhouserunner.com" }
+          ]
+        },
+        {
+          featured: true,
+          label: "NM-SIBI",
+          category: "Public Health · Biostatistics",
+          title: "NM-SIBI — New Mexico Public Health Analytics Workbench",
+          tags: ["Vue 3", "Vite", "SVG GIS", "NM-IBIS", "CDC PLACES", "Census ACS"],
+          summary: "Verifiable NMDOH NM-IBIS mirror and multi-database public-health workbench (Census ACS, CDC PLACES/SVI, HRSA, EPA) with 33-county choropleth maps, equity forest plots, county scorecards, and reproducible Python/R/SAS code export.",
+          body: "[Vue 3, Vite, SVG GIS, NM-IBIS, CDC PLACES, Census ACS] Verifiable NMDOH NM-IBIS mirror and multi-database public-health workbench with 33-county maps, equity forest plots, county scorecards, and Python/R/SAS code export. https://nm-sibi.com",
+          images: [
+            {
+              url: "images/preview-screenshots/nm-sibi.webp",
+              alt: "NM-SIBI New Mexico 33-county public health choropleth map and rankings"
+            }
+          ],
+          links: [
+            { label: "Live Site", url: "https://nm-sibi.com" }
           ]
         },
         {
@@ -121,7 +134,7 @@ window.projectsData = {
           title: "Pregunton Survey & Field Case-Management Platform",
           tags: ["Vue 3", "TypeScript", "Firebase", "Firestore", "Chart.js", "Vitest"],
           summary: "Bilingual community engagement survey and longitudinal field case-management platform built for Community Health Workers. Supports custom multi-language templates, role-based access control, code-based distribution, conditional logic, and live reporting dashboards.",
-          body: "[Vue 3, TypeScript, Firebase, Firestore, Chart.js, Vitest] Bilingual community engagement survey and field case-management platform with custom templates, role-based access control, and live analytics dashboards. https://pregunton.space",
+          body: "[Vue 3, TypeScript, Firebase, Firestore, Chart.js, Vitest] Bilingual community engagement survey and field case-management platform with custom templates, role-based access control, and live analytics dashboards. https://pregunton.org",
           images: [
             {
               url: "images/preview-screenshots/pregunton1.webp",
@@ -137,7 +150,7 @@ window.projectsData = {
             }
           ],
           links: [
-            { label: "Live App", url: "https://pregunton.space" }
+            { label: "Live App", url: "https://pregunton.org" }
           ]
         },
         {
